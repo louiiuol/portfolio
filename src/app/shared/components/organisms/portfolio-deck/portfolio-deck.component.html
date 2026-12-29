@@ -1,0 +1,93 @@
+<div
+	class="deck-shell"
+	[attr.aria-busy]="loading()"
+	[class.beyond-home]="activeIndex() > 0"
+	[class.entered]="entered() && animateEntrance()">
+	<header class="deck-header" [attr.inert]="loading() ? '' : null">
+		<button
+			class="brand"
+			type="button"
+			aria-label="Retour au premier écran"
+			(click)="goTo(0)">
+			<ng-content select="[deckBrand]" />
+		</button>
+		<p class="terminal" aria-hidden="true">
+			<span class="prompt">~</span>
+			<span>{{ activeSlide()?.command() }}</span>
+			<span class="cursor"></span>
+		</p>
+		<nav class="deck-nav" aria-label="Navigation du portfolio">
+			@for (slide of slides(); track slide; let index = $index) {
+				<button
+					type="button"
+					[attr.aria-current]="activeIndex() === index ? 'page' : null"
+					(click)="goTo(index)">
+					{{ slide.label() }}
+				</button>
+			}
+		</nav>
+	</header>
+
+	<div
+		class="deck-viewport"
+		#viewport
+		role="region"
+		tabindex="0"
+		aria-label="Écrans du portfolio : navigation au clavier et au défilement"
+		[attr.inert]="loading() ? '' : null"
+		(keydown)="onKeydown($event)"
+		(scroll)="onScroll()">
+		@for (slide of slides(); track slide; let index = $index) {
+			<section
+				class="deck-slide"
+				#section
+				[attr.aria-label]="slide.label()"
+				[attr.data-tone]="slide.tone()"
+				[class.is-active]="activeIndex() === index">
+				<div class="slide-content">
+					<ng-container [ngTemplateOutlet]="slide.template" />
+				</div>
+			</section>
+		}
+	</div>
+
+	@if (slides().length > 1) {
+		<div class="deck-controls" [attr.inert]="loading() ? '' : null">
+			<button
+				type="button"
+				aria-label="Écran précédent"
+				[disabled]="activeIndex() === 0"
+				(click)="goTo(activeIndex() - 1)">
+				‹
+			</button>
+			<span aria-live="polite"
+				>{{ activeIndex() + 1 }} / {{ slides().length }}</span
+			>
+			<button
+				type="button"
+				aria-label="Écran suivant"
+				[disabled]="activeIndex() === slides().length - 1"
+				(click)="goTo(activeIndex() + 1)">
+				›
+			</button>
+		</div>
+		<div
+			class="deck-progress"
+			aria-hidden="true"
+			[style.width.%]="progress()"></div>
+	}
+
+	@if (entered() && animateEntrance() && introTitle() && !loading()) {
+		<div class="deck-intro" aria-hidden="true">
+			<span>~</span> {{ introTitle() }}
+		</div>
+	}
+
+	@if (loading()) {
+		<div class="deck-loading" role="status">
+			<ng-content select="[deckLoading]" />
+			<span class="loading-line"></span>
+			<p>Chargement du contenu…</p>
+		</div>
+	}
+</div>

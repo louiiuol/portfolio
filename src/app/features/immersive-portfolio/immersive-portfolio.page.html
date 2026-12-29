@@ -1,0 +1,199 @@
+<app-portfolio-deck
+	#deck
+	introTitle="Louis Godlewski"
+	(activeSlideChange)="activeIndex.set($event)">
+	<span class="brand-mark" deckBrand [class.compact]="activeIndex() > 0">
+		<app-icon-logo variant="compact" aria-hidden="true" />
+	</span>
+	<app-icon-logo
+		class="loading-logo"
+		deckLoading
+		variant="compact"
+		aria-hidden="true" />
+
+	<ng-template
+		appDeckSlide="Home"
+		command="Bienvenue dans mon univers"
+		tone="gradient">
+		<div class="home" [class.signature-out]="activeIndex() > 0">
+			<p class="eyebrow">Développement · Architecture · Produit</p>
+			<h1 class="signature">
+				<span class="sr-only">Louis Godlewski</span>
+				<app-icon-logo
+					variant="expanded"
+					aria-hidden="true"
+					[animate]="false" />
+			</h1>
+			<div class="hero-terminal">
+				<span class="accent-mark">~</span> Développeur Full-stack Senior
+			</div>
+			<p class="stack">Angular · TypeScript · Node.js</p>
+			<div class="actions">
+				<button class="action" (click)="deck.goTo(3)">
+					Explorer mes projets
+				</button>
+				<button class="action secondary" (click)="deck.goTo(2)">
+					Découvrir mon parcours
+				</button>
+			</div>
+			<p class="metrics">
+				<b>7 ans d’expérience</b><span>5+ applications Angular</span
+				><span>Paris, France</span>
+			</p>
+		</div>
+	</ng-template>
+
+	<ng-template appDeckSlide="About" command="Comment je construis">
+		<div class="split">
+			<div>
+				<p class="eyebrow">Ma façon de travailler</p>
+				<h2>
+					Construire.<br />Mutualiser.<br /><span class="accent-mark"
+						>Faire évoluer.</span
+					>
+				</h2>
+				<p class="lead">
+					Je conçois des applications de bout en bout, de l’interface à l’API,
+					en cherchant à rendre les fonctionnalités simples à utiliser et le
+					code simple à faire évoluer.
+				</p>
+				<p>
+					Résoudre les vrais problèmes métiers, transmettre et construire des
+					produits durables au sein d’une équipe.
+				</p>
+				<div class="actions">
+					<button class="action" (click)="deck.goTo(2)">Mon expérience</button>
+				</div>
+			</div>
+			<div class="architecture" aria-label="Exemple de structure réutilisable">
+				<div class="applications">
+					@for (label of ['Site public', 'Espace utilisateur', 'Back-office'];
+					track label) {
+					<div class="application">{{ label }}</div>
+					}
+				</div>
+				<div class="layer">
+					<b>Atomic Design</b><span>Composants et interfaces partagés</span>
+				</div>
+				<div class="layer middle">
+					<b>Services & contrats</b
+					><span>Architecture modulaire · TypeScript</span>
+				</div>
+				<div class="layer bottom">
+					<b>Données & API</b><span>Node.js · SQL · CI/CD</span>
+				</div>
+				<small>Un exemple de structure réutilisable</small>
+			</div>
+		</div>
+	</ng-template>
+
+	<ng-template
+		appDeckSlide="CV"
+		command="Mon parcours et mes compétences"
+		tone="dark">
+		<div class="split cv">
+			<div>
+				<p class="eyebrow">Mon parcours</p>
+				<h2>De la conception<br />au produit.</h2>
+				<p class="lead">
+					Développeur, puis lead et CTO. J’aime garder les mains dans le code,
+					partager les décisions techniques et accompagner les équipes.
+				</p>
+				<div class="timeline" role="group" aria-label="Choisir une expérience">
+					@for (item of experiences; track item.company; let index = $index) {
+					<button
+						[attr.aria-pressed]="experienceIndex() === index"
+						(click)="experienceIndex.set(index)">
+						<span>{{ item.period }}</span><b>{{ item.company }}</b>
+					</button>
+					}
+				</div>
+				<a class="text-link" routerLink="/cv">Voir le CV complet</a>
+			</div>
+			@let current = experience();
+			<article class="detail experience" aria-live="polite">
+				<p class="eyebrow">{{ current.company }} · {{ current.period }}</p>
+				<h3>{{ current.role }}</h3>
+				<ul>
+					@for (highlight of current.highlights; track highlight) {
+					<li>{{ highlight }}</li>
+					}
+				</ul>
+				<div class="tags">
+					@for (technology of current.technologies; track technology) {
+					<span>{{ technology }}</span> }
+				</div>
+			</article>
+		</div>
+	</ng-template>
+
+	<ng-template appDeckSlide="Projets" command="Quelques réalisations">
+		<div class="project-header">
+			<div>
+				<p class="eyebrow">Sélection de projets</p>
+				<h2>Du concret.</h2>
+			</div>
+			<div class="project-choices" role="group" aria-label="Choisir un projet">
+				@for (item of projects; track item.name; let index = $index) {
+				<button
+					[attr.aria-pressed]="projectIndex() === index"
+					(click)="projectIndex.set(index)">
+					{{ item.name }}
+				</button>
+				}
+			</div>
+		</div>
+		@let current = project();
+		<article class="detail project" aria-live="polite">
+			<div class="project-copy">
+				<p class="eyebrow">{{ current.category }}</p>
+				<h3>{{ current.name }}</h3>
+				<p>{{ current.description }}</p>
+				<p class="result">{{ current.result }}</p>
+				<div class="tags">
+					@for (technology of current.technologies; track technology) {
+					<span>{{ technology }}</span> }
+				</div>
+				@if (current.href; as href) {
+				<a
+					class="text-link"
+					rel="noopener noreferrer"
+					target="_blank"
+					[href]="href"
+					>Découvrir le site</a
+				>
+				}
+			</div>
+			<div class="project-visual" aria-hidden="true">
+				<div class="concept-window">
+					<div class="window-bar">● ● ●</div>
+					<div class="window-body">
+						<div class="window-aside">
+							<span></span><span></span><span></span>
+						</div>
+						<div class="window-content">
+							<b>{{ current.name }}</b>
+							<span></span><span></span>
+							<div class="window-grid"><i></i><i></i><i></i></div>
+						</div>
+					</div>
+				</div>
+				<small>Illustration conceptuelle</small>
+			</div>
+		</article>
+		<div class="project-footer">
+			<a
+				href="https://github.com/louiiuol"
+				rel="noopener noreferrer"
+				target="_blank"
+				>Voir mon GitHub</a
+			>
+			<a
+				href="https://www.linkedin.com/in/louis-godlewski/"
+				rel="noopener noreferrer"
+				target="_blank"
+				>Me contacter</a
+			>
+		</div>
+	</ng-template>
+</app-portfolio-deck>
