@@ -21,6 +21,14 @@ export const routes: ExtendedRoute[] = [
 		title: 'Louis Godlewski | Curriculum Vitae',
 		label: 'CV',
 	},
+	{
+		path: 'preview/immersive',
+		loadComponent: () =>
+			import('./features/immersive-portfolio/immersive-portfolio.page').then(
+				m => m.ImmersivePortfolioPage
+			),
+		title: 'Louis Godlewski | Aperçu immersif',
+	},
 	{ path: '**', redirectTo: '' },
 ];
 
